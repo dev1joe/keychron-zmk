@@ -1,0 +1,79 @@
+name: Build B1 Pro Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-b1pro.yml"
+      - "config/**"
+      - "app/**"
+      - "0001-esb-nrf-fix.patch"
+  pull_request:
+    paths:
+      - "config/**"
+      - "0001-esb-nrf-fix.patch"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: docker.io/zmkfirmware/zmk-build-arm:3.2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache west modules
+        uses: actions/cache@v4
+        continue-on-error: true
+        env:
+          cache_name: cache-zephyr-modules
+        with:
+          path: |
+            modules/
+            tools/
+            zephyr/
+            bootloader/
+          key: ${{ runner.os }}-build-${{ env.cache_name }}-${{ hashFiles('app/west.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache_name }}-
+
+      - name: Initialize workspace (west init)
+        run: west init -l app
+
+      - name: Update modules (west update)
+        run: west update
+
+      - name: Apply Keychron ESB/NRF patch
+        run: |
+          cd zephyr
+          if git apply --reverse --check ../0001-esb-nrf-fix.patch; then
+            echo "Patch already applied, skipping."
+          else
+            git apply ../0001-esb-nrf-fix.patch
+          fi
+
+      - name: Export Zephyr CMake package
+        run: west zephyr-export
+
+      - name: Build firmware (keychron + keychron_b1_us)
+        run: |
+          west build -s app -b keychron -- \
+            -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" \
+            -DSHIELD=keychron_b1_us
+
+      - name: Rename artifacts
+        run: |
+          mkdir -p build/artifacts
+          if [ -f build/zephyr/zmk.uf2 ]; then
+            cp build/zephyr/zmk.uf2 build/artifacts/keychron_b1_us-zmk.uf2
+          elif [ -f build/zephyr/zmk.bin ]; then
+            cp build/zephyr/zmk.bin build/artifacts/keychron_b1_us-zmk.bin
+          else
+            echo "No firmware output found!" && exit 1
+          fi
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: keychron-b1pro-firmware
+          path: build/artifacts
