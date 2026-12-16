@@ -1,0 +1,26 @@
+# Copyright (c) 2024 Keychron
+# SPDX-License-Identifier: MIT
+
+# Ported from Keychron's official ZMK fork (github.com/Keychron/zmk,
+# branch keychron_bpro) for the B1 Pro "n version" (USB PID 0x071a,
+# aka the 2025 "B1P-K13" hardware revision), which uses a different
+# key matrix than the original B1P-K11 (0x0711).
+#
+# Note: ADAPATIVE_NKRO and EN_FIX_CAPS_ALT_DEL are declared for upstream
+# compatibility but have no implementation in this (older) Keychron ZMK
+# tree; selecting them here is a harmless no-op.
+
+config ADAPATIVE_NKRO
+   bool
+
+config EN_FIX_CAPS_ALT_DEL
+    bool
+
+config SHIELD_KEYCHRON_B1
+    bool
+
+config SHIELD_KEYCHRON_B1_US_N
+    def_bool $(shields_list_contains,keychron_b1_usn)
+    select SHIELD_KEYCHRON_B1
+    select ADAPATIVE_NKRO
+    select EN_FIX_CAPS_ALT_DEL
