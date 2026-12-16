@@ -55,19 +55,19 @@ jobs:
       - name: Export Zephyr CMake package
         run: west zephyr-export
 
-      - name: Build firmware (keychron + keychron_b1_us)
+      - name: Build firmware (keychron + keychron_b1_usn)
         run: |
           west build -s app -b keychron -- \
             -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" \
-            -DSHIELD=keychron_b1_us
+            -DSHIELD=keychron_b1_usn
 
       - name: Rename artifacts
         run: |
           mkdir -p build/artifacts
           if [ -f build/zephyr/zmk.uf2 ]; then
-            cp build/zephyr/zmk.uf2 build/artifacts/keychron_b1_us-zmk.uf2
+            cp build/zephyr/zmk.uf2 build/artifacts/keychron_b1_usn-zmk.uf2
           elif [ -f build/zephyr/zmk.bin ]; then
-            cp build/zephyr/zmk.bin build/artifacts/keychron_b1_us-zmk.bin
+            cp build/zephyr/zmk.bin build/artifacts/keychron_b1_usn-zmk.bin
           else
             echo "No firmware output found!" && exit 1
           fi
