@@ -366,12 +366,12 @@
 
         utils_layer {
             bindings = <
-&trans  &trans       &trans           &trans                  &trans        &trans  &trans    &trans         &trans        &trans     &trans  &trans  &trans  &trans
-&trans  &trans       &trans           &trans                  &trans        &trans  &trans    &trans         &trans        &trans     &trans  &trans  &trans  &trans
-&trans  &trans       &trans           &trans                  &trans        &trans  &kp HOME  &kp PAGE_DOWN  &kp PG_UP     &kp END    &trans  &trans  &trans  &trans
-&trans  &HML LWIN A  &HML LEFT_ALT S  &HMShiftL LEFT_SHIFT D  &HML LCTRL F  &trans  &kp LEFT  &kp DOWN       &kp UP_ARROW  &kp RIGHT  &trans  &trans  &trans
-&trans  &kp LC(Z)    &kp LC(X)        &kp LC(C)               &kp LC(V)     &trans  &trans    &trans         &trans        &trans     &trans  &trans
-&trans  &trans       &trans           &trans                  &trans        &trans  &trans    &trans         &trans        &trans
+&trans  &trans       &trans           &trans                  &trans        &trans  &trans  &trans    &trans         &trans     &trans     &trans  &trans  &trans
+&trans  &trans       &trans           &trans                  &trans        &trans  &trans  &trans    &trans         &trans     &trans     &trans  &trans  &trans
+&trans  &trans       &trans           &trans                  &trans        &trans  &trans  &kp HOME  &kp PAGE_DOWN  &kp PG_UP  &kp END    &trans  &trans  &trans
+&trans  &HML LWIN A  &HML LEFT_ALT S  &HMShiftL LEFT_SHIFT D  &HML LCTRL F  &trans  &trans  &kp LEFT  &kp DOWN       &kp UP     &kp RIGHT  &trans  &trans
+&trans  &kp LC(Z)    &kp LC(X)        &kp LC(C)               &kp LC(V)     &trans  &trans  &trans    &trans         &trans     &trans     &trans
+&trans  &trans       &trans           &trans                  &trans        &trans  &trans  &trans    &trans         &trans
 &none   &none        &none            &none                   &none
             >;
         };
