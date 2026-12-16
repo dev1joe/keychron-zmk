@@ -7,6 +7,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/bt.h>
 
 / {
     ZMK_MACRO(recover, bindings = <&out OUT_RECOVER>;)
@@ -306,7 +307,6 @@
 
         #binding-cells = <2>;
         tapping-term-ms = <200>;
-        hold-while-undecided;
         hold-trigger-on-release;
         hold-trigger-key-positions = <47 46 45 44 43 29 30 31 32 33 56 57 58 59 60 15 16 17 18 19 20 21>;
         flavor = "tap-preferred";
@@ -319,7 +319,6 @@
 
         #binding-cells = <2>;
         tapping-term-ms = <200>;
-        hold-while-undecided;
         hold-trigger-on-release;
         hold-trigger-key-positions = <48 49 50 51 52 53 34 35 36 37 38 39 40 19 20 21 22 23 24 25 26 60 61 62 63 64 65>;
         flavor = "tap-preferred";
